@@ -1,0 +1,12 @@
+outputs/
+.venv/
+__pycache__/
+*.pyc
+.env
+.docker-config/
+terminals/
+agent-transcripts/
+agent-tools/
+mcps/
+*.txt.bak
+node_modules/

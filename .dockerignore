@@ -1,0 +1,8 @@
+.git
+.cursor
+terminals
+outputs
+__pycache__
+.venv
+*.pyc
+.env

@@ -1,0 +1,23 @@
+services:
+  image-ai:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      IMAGE_MODEL_ID: stabilityai/sdxl-turbo
+      PROMPT_MODEL_ID: Qwen/Qwen2.5-0.5B-Instruct
+      ENABLE_QWEN_PROMPT: "1"
+      SERVER_NAME: 0.0.0.0
+      SERVER_PORT: "7860"
+      OUTPUT_DIR: /app/outputs
+      WARMUP_ON_START: "1"
+      HF_HOME: /home/appuser/.cache/huggingface
+      TRANSFORMERS_CACHE: /home/appuser/.cache/huggingface
+    volumes:
+      - ./outputs:/app/outputs
+      - hf-cache:/home/appuser/.cache/huggingface
+      - claude-image-home:/home/appuser/.claude-code-image
+
+volumes:
+  hf-cache:
+  claude-image-home:
